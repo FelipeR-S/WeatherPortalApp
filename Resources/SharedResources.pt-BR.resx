@@ -1,0 +1,900 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Aqi_Good" xml:space="preserve">
+    <value>Bom</value>
+  </data>
+  <data name="Aqi_Reasonable" xml:space="preserve">
+    <value>Razoável</value>
+  </data>
+  <data name="Aqi_Moderate" xml:space="preserve">
+    <value>Moderado</value>
+  </data>
+  <data name="Aqi_Poor" xml:space="preserve">
+    <value>Ruim</value>
+  </data>
+  <data name="Aqi_VeryPoor" xml:space="preserve">
+    <value>Muito Ruim</value>
+  </data>
+  <data name="Aqi_Unknown" xml:space="preserve">
+    <value>Desconhecido</value>
+  </data>
+  <data name="Cond_Humidity" xml:space="preserve">
+    <value>Umidade</value>
+  </data>
+  <data name="Cond_WindSpeed" xml:space="preserve">
+    <value>Velocidade do Vento</value>
+  </data>
+  <data name="Cond_FeelsLike" xml:space="preserve">
+    <value>Sensação térmica</value>
+  </data>
+  <data name="Cond_Pressure" xml:space="preserve">
+    <value>Pressão</value>
+  </data>
+  <data name="Cond_Visibility" xml:space="preserve">
+    <value>Visibilidade</value>
+  </data>
+  <data name="Cond_Sunrise" xml:space="preserve">
+    <value>Nascer do Sol</value>
+  </data>
+  <data name="Cond_Sunset" xml:space="preserve">
+    <value>Pôr do Sol</value>
+  </data>
+  <data name="Cond_RainProbability" xml:space="preserve">
+    <value>Chance de Chuva</value>
+  </data>
+  <data name="UI_SearchPlaceholder" xml:space="preserve">
+    <value>Pesquisar cidade...</value>
+  </data>
+  <data name="UI_LastUpdated" xml:space="preserve">
+    <value>Última atualização</value>
+  </data>
+  <data name="UI_ForecastNextHours" xml:space="preserve">
+    <value>Previsão para as próximas 24 horas (intervalos de 3 horas)</value>
+  </data>
+  <data name="UI_Forecast5Days" xml:space="preserve">
+    <value>Previsão para 5 dias</value>
+  </data>
+  <data name="UI_CityNotFound" xml:space="preserve">
+    <value>Cidade não encontrada</value>
+  </data>
+  <data name="UI_Loading" xml:space="preserve">
+    <value>Carregando dados meteorológicos...</value>
+  </data>
+  <data name="UI_Settings" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="AF" xml:space="preserve">
+    <value>Afeganistão</value>
+  </data>
+  <data name="AL" xml:space="preserve">
+    <value>Albânia</value>
+  </data>
+  <data name="DZ" xml:space="preserve">
+    <value>Argélia</value>
+  </data>
+  <data name="AD" xml:space="preserve">
+    <value>Andorra</value>
+  </data>
+  <data name="AO" xml:space="preserve">
+    <value>Angola</value>
+  </data>
+  <data name="AR" xml:space="preserve">
+    <value>Argentina</value>
+  </data>
+  <data name="AM" xml:space="preserve">
+    <value>Armênia</value>
+  </data>
+  <data name="AU" xml:space="preserve">
+    <value>Austrália</value>
+  </data>
+  <data name="AT" xml:space="preserve">
+    <value>Áustria</value>
+  </data>
+  <data name="AZ" xml:space="preserve">
+    <value>Azerbaijão</value>
+  </data>
+  <data name="BS" xml:space="preserve">
+    <value>Bahamas</value>
+  </data>
+  <data name="BH" xml:space="preserve">
+    <value>Bahrein</value>
+  </data>
+  <data name="BD" xml:space="preserve">
+    <value>Bangladesh</value>
+  </data>
+  <data name="BB" xml:space="preserve">
+    <value>Barbados</value>
+  </data>
+  <data name="BY" xml:space="preserve">
+    <value>Bielorrússia</value>
+  </data>
+  <data name="BE" xml:space="preserve">
+    <value>Bélgica</value>
+  </data>
+  <data name="BZ" xml:space="preserve">
+    <value>Belize</value>
+  </data>
+  <data name="BJ" xml:space="preserve">
+    <value>Benim</value>
+  </data>
+  <data name="BT" xml:space="preserve">
+    <value>Butão</value>
+  </data>
+  <data name="BO" xml:space="preserve">
+    <value>Bolívia</value>
+  </data>
+  <data name="BA" xml:space="preserve">
+    <value>Bósnia e Herzegovina</value>
+  </data>
+  <data name="BW" xml:space="preserve">
+    <value>Botsuana</value>
+  </data>
+  <data name="BR" xml:space="preserve">
+    <value>Brasil</value>
+  </data>
+  <data name="BN" xml:space="preserve">
+    <value>Brunei</value>
+  </data>
+  <data name="BG" xml:space="preserve">
+    <value>Bulgária</value>
+  </data>
+  <data name="BF" xml:space="preserve">
+    <value>Burquina Faso</value>
+  </data>
+  <data name="BI" xml:space="preserve">
+    <value>Burundi</value>
+  </data>
+  <data name="KH" xml:space="preserve">
+    <value>Camboja</value>
+  </data>
+  <data name="CM" xml:space="preserve">
+    <value>Camarões</value>
+  </data>
+  <data name="CA" xml:space="preserve">
+    <value>Canadá</value>
+  </data>
+  <data name="CV" xml:space="preserve">
+    <value>Cabo Verde</value>
+  </data>
+  <data name="CF" xml:space="preserve">
+    <value>República Centro-Africana</value>
+  </data>
+  <data name="TD" xml:space="preserve">
+    <value>Chade</value>
+  </data>
+  <data name="CL" xml:space="preserve">
+    <value>Chile</value>
+  </data>
+  <data name="CN" xml:space="preserve">
+    <value>China</value>
+  </data>
+  <data name="CO" xml:space="preserve">
+    <value>Colômbia</value>
+  </data>
+  <data name="KM" xml:space="preserve">
+    <value>Comores</value>
+  </data>
+  <data name="CG" xml:space="preserve">
+    <value>Congo-Brazzaville</value>
+  </data>
+  <data name="CD" xml:space="preserve">
+    <value>Congo-Kinshasa</value>
+  </data>
+  <data name="CR" xml:space="preserve">
+    <value>Costa Rica</value>
+  </data>
+  <data name="CI" xml:space="preserve">
+    <value>Costa do Marfim</value>
+  </data>
+  <data name="HR" xml:space="preserve">
+    <value>Croácia</value>
+  </data>
+  <data name="CU" xml:space="preserve">
+    <value>Cuba</value>
+  </data>
+  <data name="CY" xml:space="preserve">
+    <value>Chipre</value>
+  </data>
+  <data name="CZ" xml:space="preserve">
+    <value>República Tcheca</value>
+  </data>
+  <data name="DK" xml:space="preserve">
+    <value>Dinamarca</value>
+  </data>
+  <data name="DJ" xml:space="preserve">
+    <value>Djibuti</value>
+  </data>
+  <data name="DM" xml:space="preserve">
+    <value>Dominica</value>
+  </data>
+  <data name="DO" xml:space="preserve">
+    <value>República Dominicana</value>
+  </data>
+  <data name="EC" xml:space="preserve">
+    <value>Equador</value>
+  </data>
+  <data name="EG" xml:space="preserve">
+    <value>Egito</value>
+  </data>
+  <data name="SV" xml:space="preserve">
+    <value>El Salvador</value>
+  </data>
+  <data name="GQ" xml:space="preserve">
+    <value>Guiné Equatorial</value>
+  </data>
+  <data name="ER" xml:space="preserve">
+    <value>Eritreia</value>
+  </data>
+  <data name="EE" xml:space="preserve">
+    <value>Estônia</value>
+  </data>
+  <data name="SZ" xml:space="preserve">
+    <value>Essuatíni</value>
+  </data>
+  <data name="ET" xml:space="preserve">
+    <value>Etiópia</value>
+  </data>
+  <data name="FJ" xml:space="preserve">
+    <value>Fiji</value>
+  </data>
+  <data name="FI" xml:space="preserve">
+    <value>Finlândia</value>
+  </data>
+  <data name="FR" xml:space="preserve">
+    <value>França</value>
+  </data>
+  <data name="GA" xml:space="preserve">
+    <value>Gabão</value>
+  </data>
+  <data name="GM" xml:space="preserve">
+    <value>Gâmbia</value>
+  </data>
+  <data name="GE" xml:space="preserve">
+    <value>Geórgia</value>
+  </data>
+  <data name="DE" xml:space="preserve">
+    <value>Alemanha</value>
+  </data>
+  <data name="GH" xml:space="preserve">
+    <value>Gana</value>
+  </data>
+  <data name="GR" xml:space="preserve">
+    <value>Grécia</value>
+  </data>
+  <data name="GD" xml:space="preserve">
+    <value>Granada</value>
+  </data>
+  <data name="GT" xml:space="preserve">
+    <value>Guatemala</value>
+  </data>
+  <data name="GN" xml:space="preserve">
+    <value>Guiné</value>
+  </data>
+  <data name="GW" xml:space="preserve">
+    <value>Guiné-Bissau</value>
+  </data>
+  <data name="GY" xml:space="preserve">
+    <value>Guiana</value>
+  </data>
+  <data name="HT" xml:space="preserve">
+    <value>Haiti</value>
+  </data>
+  <data name="HN" xml:space="preserve">
+    <value>Honduras</value>
+  </data>
+  <data name="HU" xml:space="preserve">
+    <value>Hungria</value>
+  </data>
+  <data name="IS" xml:space="preserve">
+    <value>Islândia</value>
+  </data>
+  <data name="IN" xml:space="preserve">
+    <value>Índia</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>Indonésia</value>
+  </data>
+  <data name="IR" xml:space="preserve">
+    <value>Irã</value>
+  </data>
+  <data name="IQ" xml:space="preserve">
+    <value>Iraque</value>
+  </data>
+  <data name="IE" xml:space="preserve">
+    <value>Irlanda</value>
+  </data>
+  <data name="IL" xml:space="preserve">
+    <value>Israel</value>
+  </data>
+  <data name="IT" xml:space="preserve">
+    <value>Itália</value>
+  </data>
+  <data name="JM" xml:space="preserve">
+    <value>Jamaica</value>
+  </data>
+  <data name="JP" xml:space="preserve">
+    <value>Japão</value>
+  </data>
+  <data name="JO" xml:space="preserve">
+    <value>Jordânia</value>
+  </data>
+  <data name="KZ" xml:space="preserve">
+    <value>Cazaquistão</value>
+  </data>
+  <data name="KE" xml:space="preserve">
+    <value>Quênia</value>
+  </data>
+  <data name="KI" xml:space="preserve">
+    <value>Quiribati</value>
+  </data>
+  <data name="KP" xml:space="preserve">
+    <value>Coreia do Norte</value>
+  </data>
+  <data name="KR" xml:space="preserve">
+    <value>Coreia do Sul</value>
+  </data>
+  <data name="KW" xml:space="preserve">
+    <value>Kuwait</value>
+  </data>
+  <data name="KG" xml:space="preserve">
+    <value>Quirguistão</value>
+  </data>
+  <data name="LA" xml:space="preserve">
+    <value>Laos</value>
+  </data>
+  <data name="LV" xml:space="preserve">
+    <value>Letônia</value>
+  </data>
+  <data name="LB" xml:space="preserve">
+    <value>Líbano</value>
+  </data>
+  <data name="LS" xml:space="preserve">
+    <value>Lesoto</value>
+  </data>
+  <data name="LR" xml:space="preserve">
+    <value>Libéria</value>
+  </data>
+  <data name="LY" xml:space="preserve">
+    <value>Líbia</value>
+  </data>
+  <data name="LI" xml:space="preserve">
+    <value>Liechtenstein</value>
+  </data>
+  <data name="LT" xml:space="preserve">
+    <value>Lituânia</value>
+  </data>
+  <data name="LU" xml:space="preserve">
+    <value>Luxemburgo</value>
+  </data>
+  <data name="MG" xml:space="preserve">
+    <value>Madagascar</value>
+  </data>
+  <data name="MW" xml:space="preserve">
+    <value>Malaui</value>
+  </data>
+  <data name="MY" xml:space="preserve">
+    <value>Malásia</value>
+  </data>
+  <data name="MV" xml:space="preserve">
+    <value>Maldivas</value>
+  </data>
+  <data name="ML" xml:space="preserve">
+    <value>Mali</value>
+  </data>
+  <data name="MT" xml:space="preserve">
+    <value>Malta</value>
+  </data>
+  <data name="MR" xml:space="preserve">
+    <value>Mauritânia</value>
+  </data>
+  <data name="MU" xml:space="preserve">
+    <value>Maurício</value>
+  </data>
+  <data name="MX" xml:space="preserve">
+    <value>México</value>
+  </data>
+  <data name="FM" xml:space="preserve">
+    <value>Micronésia</value>
+  </data>
+  <data name="MD" xml:space="preserve">
+    <value>Moldávia</value>
+  </data>
+  <data name="MC" xml:space="preserve">
+    <value>Mônaco</value>
+  </data>
+  <data name="MN" xml:space="preserve">
+    <value>Mongólia</value>
+  </data>
+  <data name="ME" xml:space="preserve">
+    <value>Montenegro</value>
+  </data>
+  <data name="MA" xml:space="preserve">
+    <value>Marrocos</value>
+  </data>
+  <data name="MZ" xml:space="preserve">
+    <value>Moçambique</value>
+  </data>
+  <data name="MM" xml:space="preserve">
+    <value>Mianmar</value>
+  </data>
+  <data name="NA" xml:space="preserve">
+    <value>Namíbia</value>
+  </data>
+  <data name="NR" xml:space="preserve">
+    <value>Nauru</value>
+  </data>
+  <data name="NP" xml:space="preserve">
+    <value>Nepal</value>
+  </data>
+  <data name="NL" xml:space="preserve">
+    <value>Países Baixos</value>
+  </data>
+  <data name="NZ" xml:space="preserve">
+    <value>Nova Zelândia</value>
+  </data>
+  <data name="NI" xml:space="preserve">
+    <value>Nicarágua</value>
+  </data>
+  <data name="NE" xml:space="preserve">
+    <value>Níger</value>
+  </data>
+  <data name="NG" xml:space="preserve">
+    <value>Nigéria</value>
+  </data>
+  <data name="MK" xml:space="preserve">
+    <value>Macedônia do Norte</value>
+  </data>
+  <data name="NO" xml:space="preserve">
+    <value>Noruega</value>
+  </data>
+  <data name="OM" xml:space="preserve">
+    <value>Omã</value>
+  </data>
+  <data name="PK" xml:space="preserve">
+    <value>Paquistão</value>
+  </data>
+  <data name="PW" xml:space="preserve">
+    <value>Palau</value>
+  </data>
+  <data name="PA" xml:space="preserve">
+    <value>Panamá</value>
+  </data>
+  <data name="PG" xml:space="preserve">
+    <value>Papua-Nova Guiné</value>
+  </data>
+  <data name="PY" xml:space="preserve">
+    <value>Paraguai</value>
+  </data>
+  <data name="PE" xml:space="preserve">
+    <value>Peru</value>
+  </data>
+  <data name="PH" xml:space="preserve">
+    <value>Filipinas</value>
+  </data>
+  <data name="PL" xml:space="preserve">
+    <value>Polônia</value>
+  </data>
+  <data name="PT" xml:space="preserve">
+    <value>Portugal</value>
+  </data>
+  <data name="QA" xml:space="preserve">
+    <value>Catar</value>
+  </data>
+  <data name="RO" xml:space="preserve">
+    <value>Romênia</value>
+  </data>
+  <data name="RU" xml:space="preserve">
+    <value>Rússia</value>
+  </data>
+  <data name="RW" xml:space="preserve">
+    <value>Ruanda</value>
+  </data>
+  <data name="KN" xml:space="preserve">
+    <value>São Cristóvão e Névis</value>
+  </data>
+  <data name="LC" xml:space="preserve">
+    <value>Santa Lúcia</value>
+  </data>
+  <data name="VC" xml:space="preserve">
+    <value>São Vicente e Granadinas</value>
+  </data>
+  <data name="WS" xml:space="preserve">
+    <value>Samoa</value>
+  </data>
+  <data name="SM" xml:space="preserve">
+    <value>San Marino</value>
+  </data>
+  <data name="ST" xml:space="preserve">
+    <value>São Tomé e Príncipe</value>
+  </data>
+  <data name="SA" xml:space="preserve">
+    <value>Arábia Saudita</value>
+  </data>
+  <data name="SN" xml:space="preserve">
+    <value>Senegal</value>
+  </data>
+  <data name="RS" xml:space="preserve">
+    <value>Sérvia</value>
+  </data>
+  <data name="SC" xml:space="preserve">
+    <value>Seicheles</value>
+  </data>
+  <data name="SL" xml:space="preserve">
+    <value>Serra Leoa</value>
+  </data>
+  <data name="SG" xml:space="preserve">
+    <value>Singapura</value>
+  </data>
+  <data name="SK" xml:space="preserve">
+    <value>Eslováquia</value>
+  </data>
+  <data name="SI" xml:space="preserve">
+    <value>Eslovênia</value>
+  </data>
+  <data name="SO" xml:space="preserve">
+    <value>Somália</value>
+  </data>
+  <data name="ZA" xml:space="preserve">
+    <value>África do Sul</value>
+  </data>
+  <data name="SS" xml:space="preserve">
+    <value>Sudão do Sul</value>
+  </data>
+  <data name="ES" xml:space="preserve">
+    <value>Espanha</value>
+  </data>
+  <data name="LK" xml:space="preserve">
+    <value>Sri Lanka</value>
+  </data>
+  <data name="SD" xml:space="preserve">
+    <value>Sudão</value>
+  </data>
+  <data name="SR" xml:space="preserve">
+    <value>Suriname</value>
+  </data>
+  <data name="SE" xml:space="preserve">
+    <value>Suécia</value>
+  </data>
+  <data name="CH" xml:space="preserve">
+    <value>Suíça</value>
+  </data>
+  <data name="SY" xml:space="preserve">
+    <value>Síria</value>
+  </data>
+  <data name="TW" xml:space="preserve">
+    <value>Taiwan</value>
+  </data>
+  <data name="TJ" xml:space="preserve">
+    <value>Tajiquistão</value>
+  </data>
+  <data name="TZ" xml:space="preserve">
+    <value>Tanzânia</value>
+  </data>
+  <data name="TH" xml:space="preserve">
+    <value>Tailândia</value>
+  </data>
+  <data name="TL" xml:space="preserve">
+    <value>Timor-Leste</value>
+  </data>
+  <data name="TG" xml:space="preserve">
+    <value>Togo</value>
+  </data>
+  <data name="TO" xml:space="preserve">
+    <value>Tonga</value>
+  </data>
+  <data name="TT" xml:space="preserve">
+    <value>Trinidad e Tobago</value>
+  </data>
+  <data name="TN" xml:space="preserve">
+    <value>Tunísia</value>
+  </data>
+  <data name="TR" xml:space="preserve">
+    <value>Turquia</value>
+  </data>
+  <data name="TM" xml:space="preserve">
+    <value>Turcomenistão</value>
+  </data>
+  <data name="TV" xml:space="preserve">
+    <value>Tuvalu</value>
+  </data>
+  <data name="UG" xml:space="preserve">
+    <value>Uganda</value>
+  </data>
+  <data name="UA" xml:space="preserve">
+    <value>Ucrânia</value>
+  </data>
+  <data name="AE" xml:space="preserve">
+    <value>Emirados Árabes Unidos</value>
+  </data>
+  <data name="GB" xml:space="preserve">
+    <value>Reino Unido</value>
+  </data>
+  <data name="US" xml:space="preserve">
+    <value>Estados Unidos</value>
+  </data>
+  <data name="UY" xml:space="preserve">
+    <value>Uruguai</value>
+  </data>
+  <data name="UZ" xml:space="preserve">
+    <value>Uzbequistão</value>
+  </data>
+  <data name="VU" xml:space="preserve">
+    <value>Vanuatu</value>
+  </data>
+  <data name="VA" xml:space="preserve">
+    <value>Vaticano</value>
+  </data>
+  <data name="VE" xml:space="preserve">
+    <value>Venezuela</value>
+  </data>
+  <data name="VN" xml:space="preserve">
+    <value>Vietnã</value>
+  </data>
+  <data name="YE" xml:space="preserve">
+    <value>Iêmen</value>
+  </data>
+  <data name="ZM" xml:space="preserve">
+    <value>Zâmbia</value>
+  </data>
+  <data name="01d" xml:space="preserve">
+    <value>Céu Limpo</value>
+  </data>
+  <data name="01n" xml:space="preserve">
+    <value>Céu Limpo</value>
+  </data>
+  <data name="02d" xml:space="preserve">
+    <value>Poucas Nuvens</value>
+  </data>
+  <data name="02n" xml:space="preserve">
+    <value>Poucas Nuvens</value>
+  </data>
+  <data name="03d" xml:space="preserve">
+    <value>Nuvens Dispersas</value>
+  </data>
+  <data name="03n" xml:space="preserve">
+    <value>Nuvens Dispersas</value>
+  </data>
+  <data name="04d" xml:space="preserve">
+    <value>Nublado</value>
+  </data>
+  <data name="04n" xml:space="preserve">
+    <value>Nublado</value>
+  </data>
+  <data name="09d" xml:space="preserve">
+    <value>Chuva Rápida</value>
+  </data>
+  <data name="09n" xml:space="preserve">
+    <value>Chuva Rápida</value>
+  </data>
+  <data name="10d" xml:space="preserve">
+    <value>Chuva</value>
+  </data>
+  <data name="10n" xml:space="preserve">
+    <value>Chuva</value>
+  </data>
+  <data name="11d" xml:space="preserve">
+    <value>Tempestade</value>
+  </data>
+  <data name="11n" xml:space="preserve">
+    <value>Tempestade</value>
+  </data>
+  <data name="13d" xml:space="preserve">
+    <value>Neve</value>
+  </data>
+  <data name="13n" xml:space="preserve">
+    <value>Neve</value>
+  </data>
+  <data name="50d" xml:space="preserve">
+    <value>Névoa</value>
+  </data>
+  <data name="50n" xml:space="preserve">
+    <value>Névoa</value>
+  </data>
+  <data name="Weather" xml:space="preserve">
+    <value>Clima</value>
+  </data>
+  <data name="SearchCity" xml:space="preserve">
+    <value>Buscar Cidade</value>
+  </data>
+  <data name="AddToFavorites" xml:space="preserve">
+    <value>Adicionar aos favoritos</value>
+  </data>
+  <data name="MapClickHint" xml:space="preserve">
+    <value>Clique em qualquer lugar do mapa para buscar o clima local</value>
+  </data>
+  <data name="NoLocationFound" xml:space="preserve">
+    <value>Nenhuma localização encontrada</value>
+  </data>
+  <data name="Forecast" xml:space="preserve">
+    <value>Previsão</value>
+  </data>
+  <data name="FeelsLike" xml:space="preserve">
+    <value>Sensação Térmica</value>
+  </data>
+  <data name="MinTemp" xml:space="preserve">
+    <value>Mínima</value>
+  </data>
+  <data name="MaxTemp" xml:space="preserve">
+    <value>Máxima</value>
+  </data>
+  <data name="Humidity" xml:space="preserve">
+    <value>Umidade</value>
+  </data>
+  <data name="Wind" xml:space="preserve">
+    <value>Vento</value>
+  </data>
+  <data name="Pressure" xml:space="preserve">
+    <value>Pressão</value>
+  </data>
+  <data name="CloudCover" xml:space="preserve">
+    <value>Nuvens</value>
+  </data>
+  <data name="Precipitation" xml:space="preserve">
+    <value>Precipitação</value>
+  </data>
+  <data name="Visibility" xml:space="preserve">
+    <value>Visibilidade</value>
+  </data>
+  <data name="Sunrise" xml:space="preserve">
+    <value>Amanhecer</value>
+  </data>
+  <data name="Sunset" xml:space="preserve">
+    <value>Pôr do sol</value>
+  </data>
+  <data name="Favorited" xml:space="preserve">
+    <value>Favorito</value>
+  </data>
+  <data name="LastVisited" xml:space="preserve">
+    <value>Últimos locais visitados</value>
+  </data>
+  <data name="Cond_Temperature" xml:space="preserve">
+    <value>Temperatura</value>
+  </data>
+  <data name="Hours" xml:space="preserve">
+    <value>Horário</value>
+  </data>
+  <data name="UI_ForecastTitle" xml:space="preserve">
+    <value>Previsão para os próximos dias</value>
+  </data>
+  <data name="ReturnBtn" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="ZW" xml:space="preserve">
+    <value>Zimbábue</value>
+  </data>
+  <data name="Error404Title" xml:space="preserve">
+    <value>Não Encontrado</value>
+  </data>
+  <data name="Error404MsgTitle" xml:space="preserve">
+    <value>Página não encontrada</value>
+  </data>
+  <data name="Error404Desc" xml:space="preserve">
+    <value>A localização, cidade ou página que você tentou acessar não existe ou foi movida.</value>
+  </data>
+  <data name="Error500Title" xml:space="preserve">
+    <value>Erro no Servidor</value>
+  </data>
+  <data name="Error500MsgTitle" xml:space="preserve">
+    <value>Erro interno no servidor</value>
+  </data>
+  <data name="Error500Desc" xml:space="preserve">
+    <value>Nosso servidor encontrou um problema e não conseguiu completar sua requisição. Tente novamente mais tarde.</value>
+  </data>
+</root>

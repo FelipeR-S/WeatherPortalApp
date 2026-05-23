@@ -1,0 +1,63 @@
+﻿@using Microsoft.Extensions.Localization
+@using MudBlazor
+@using WeatherPortalApp.Global
+@using WeatherPortalApp.Models.Weather
+@using WeatherPortalApp.Services
+@using static WeatherPortalApp.Global.AppConstValues
+@inject IStringLocalizer<Resources.SharedResources> Loc
+@inject LocalStorageService LocalStorage
+
+<MudGrid Justify="Justify.FlexEnd" Spacing="2">
+    @if (ModelLoad)
+    {
+        <MudItem data-hide-element="@((IsForecast).ToString().ToLower())">
+            <MudButton Variant="Variant.Filled"
+                       OnClick="IsForecastChanged"
+                       DropShadow="true"
+                       Class="rounded-xl"
+                       StartIcon="@Icons.Material.Filled.CalendarMonth"
+                       IconColor="@Color.Primary"
+                       Size="Size.Medium">
+                <MudText Style="font-weight:700;">
+                    @Loc[AppResourcesKeys.UI.Forecast]
+                </MudText>
+            </MudButton>
+        </MudItem>
+    }
+    <MudItem>
+        <MudToggleGroup T="MeasureType"
+                        Size="Size.Medium"
+                        Value="@TypeParam"
+                        ValueChanged="ChangeTypeParam"
+                        Delimiters="false"
+                        Color="@Color.Default"
+                        Class="custom-toggle-group"
+                        CheckMark="false">
+            <MudToggleItem Value="@MeasureType.C" Text="°C" Class="custom-toggle-item" />
+            <MudToggleItem Value="@MeasureType.F" Text="°F" Class="custom-toggle-item" />
+        </MudToggleGroup>
+    </MudItem>
+    <MudItem>
+        <CultureSelector OnCultureChanged="OnCultureChanged"/>
+    </MudItem>
+    <MudItem>
+        <ThemeSelector />
+    </MudItem>
+</MudGrid>
+
+@code {
+    [Parameter] public MeasureType TypeParam { get; set; }
+    [Parameter] public bool ModelLoad { get; set; }
+    [Parameter] public EventCallback<MeasureType> TypeParamChanged { get; set; }
+    [Parameter] public EventCallback OnCultureChanged { get; set; }
+    [Parameter] public EventCallback IsForecastChanged { get; set; }
+    [Parameter] public bool IsForecast { get; set; }
+
+    private async Task ChangeTypeParam(MeasureType type)
+    {
+        TypeParam = type;
+        await TypeParamChanged.InvokeAsync(TypeParam);
+        await LocalStorage.SetItemAsync(LocalStorageKeys.MeasureType, type);
+        StateHasChanged();
+    }
+}

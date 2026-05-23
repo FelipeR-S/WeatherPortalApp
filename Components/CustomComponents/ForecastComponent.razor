@@ -1,0 +1,309 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@using MudBlazor
+@using MudBlazor.Charts
+@using WeatherPortalApp.Global
+@using WeatherPortalApp.Models.Weather;
+@inject IStringLocalizer<Resources.SharedResources> Loc
+
+@if (Location is not null)
+{
+    <MudGrid Justify="Justify.SpaceBetween" Class="mb-4">
+        <MudItem xs="6">
+            <MudText>
+                <MudIcon Icon="@Icons.Material.Outlined.PinDrop" Size="Size.Small" Color="Color.Default" />
+                @Loc[Location.Country]
+            </MudText>
+            <MudText Typo="Typo.h4" Style="font-weight:900;">
+                @Location.Name
+            </MudText>
+            <MudText>
+                <MudIcon Icon="@Icons.Material.Outlined.AccessTime" Size="Size.Small" Color="Color.Default" Style="margin-right: 5px" />
+                @{
+                    var comp = CultureInfo.CurrentCulture.IetfLanguageTag == "pt-BR" ? "de" : "of";
+                    var time = AppFunctions.GetDateTime(Weather.Dt, Weather.Timezone).ToString("ddd, dd '" + comp + "' MMM '" + comp + "' yyyy HH:mm", CultureInfo.CurrentCulture);
+                }
+                @time
+            </MudText>
+        </MudItem>
+    </MudGrid>
+}
+<MudText Typo="Typo.h4" Class="my-6">@Loc[AppResourcesKeys.UI.ForecastTitle]</MudText>
+<MudExpansionPanels Class="rounded-xl">
+    @if (GroupChart is not null)
+    {
+        foreach (var groupChart in GroupChart)
+        {
+            var group = groupChart.Value.Group;
+            var icon = GetWeatherDescriptionFromGroup(group);
+            <MudExpansionPanel Class="rounded-xl mb-3">
+                <TitleContent>
+                    <MudGrid Justify="Justify.SpaceBetween">
+                        <MudItem xs="6">
+                            <MudGrid>
+                                <MudItem Class="my-auto">
+                                    <MudText Typo="Typo.h4" Style="font-weight:900;">
+                                        @icon.GetWeatherEmoji()
+                                    </MudText>
+                                </MudItem>
+                                <MudItem Class="my-auto">
+                                    <MudText Typo="Typo.h6">
+                                        @group.Key.ToString("dddd", CultureInfo.CurrentCulture)
+                                    </MudText>
+                                    <MudText Typo="Typo.caption">
+                                        @Loc[icon.Icon]
+                                    </MudText>
+                                </MudItem>
+                            </MudGrid>
+                        </MudItem>
+                        <MudItem xs="6" Class="px-4">
+                            <MudGrid Justify="Justify.FlexEnd">
+                                <MudItem Class="my-auto">
+                                    <MudText Align="Align.Right">
+                                        @((MarkupString)AppConstValues.CustomIconsSVG.Rain)
+                                        @(AppFunctions.GetRain(GetRainFromGroup(group), TypeParam))
+                                    </MudText>
+                                </MudItem>
+                                <MudItem Class="my-auto">
+                                    <MudText Align="Align.Right">
+                                        @((MarkupString)AppConstValues.CustomIconsSVG.Wind)
+                                        @AppFunctions.GetWind(GetWindFromGroup(group), TypeParam)
+                                    </MudText>
+                                </MudItem Class="my-auto">
+                                <MudItem Class="my-auto">
+                                    <MudText Align="Align.Right">
+                                        @((MarkupString)AppConstValues.CustomIconsSVG.Cloud)
+                                        @(GetCloudFromGroup(group))%
+                                    </MudText>
+                                </MudItem>
+                                <MudItem Class="my-auto">
+                                    <MudText Typo="Typo.h6" Align="Align.Right">
+                                        @AppFunctions.GetCurrentTemp(GetTempFromGroup(group, true), TypeParam)°
+                                    </MudText>
+                                    <MudText Align="Align.Right" Style="font-size:.8rem;">
+                                        @AppFunctions.GetCurrentTemp(GetTempFromGroup(group, false), TypeParam)°
+                                    </MudText>
+                                </MudItem>
+                            </MudGrid>
+                        </MudItem>
+                    </MudGrid>
+                </TitleContent>
+                <ChildContent>
+                    <div class="px-4">
+                        <MudText Typo="Typo.h6">@Loc[AppResourcesKeys.UI.ForecastNextHours]</MudText>
+                        <div class="d-flex gap-2 my-6 justify-start flex-wrap">
+                            @foreach (ForecastChartType type in Enum.GetValues(typeof(ForecastChartType)))
+                            {
+                                var currentType = type;
+                                <MudButton Variant="@(groupChart.Value.Active == currentType ? Variant.Filled : Variant.Outlined)"
+                                StartIcon="@GetIcon(currentType)"
+                                IconColor="@(groupChart.Value.Active == currentType ?  Color.Default : Color.Primary)"
+                                           Color="@(groupChart.Value.Active == currentType ? Color.Primary : Color.Default)"
+                                           Size="Size.Small"
+                                           Class="rounded-xl"
+                                           OnClick="() => ChangeIndividualChartMetric(groupChart.Value, currentType)">
+                                           <MudText Typo="Typo.body1">
+                                                @EnumExtensions.GetDisplayName(currentType)
+                                           </MudText>
+                                </MudButton>
+                            }
+                        </div>
+                        <MudChart 
+                            ChartType="ChartType.Line" 
+                            ChartSeries="@GetActiveSeries(groupChart.Value, groupChart.Value.Active)"
+                            ChartOptions="@groupChart.Value.Options"
+                            ChartLabels="@groupChart.Value.Labels"
+                            Width="100%"
+                            MatchBoundsToSize="true">
+                            <TooltipTemplate Context="ctx">
+                                @{
+                                    var path = ctx.Segment;
+                                    var hour = path.LabelXValue;
+                                    var value = path.LabelYValue;
+                                    
+                                    if (double.TryParse(path.LabelYValue,
+                                        System.Globalization.NumberStyles.Any,
+                                        System.Globalization.CultureInfo.InvariantCulture,
+                                        out var number))
+                                    {
+                                        value = number.ToString("0.##");
+                                    }
+                                    double tooltipWidth = 150;
+                                    double tooltipHeight = 60;
+                                    double offsetX = path.LabelX > 250 ? -(tooltipWidth + 10) : 15;
+                                    double offsetY = path.LabelY > 150 ? -(tooltipHeight + 10) : 15;
+                                }
+                                <foreignObject x="@offsetX" y="@offsetY" width="@tooltipWidth" height="@tooltipHeight" style="overflow: visible; pointer-events: none;">
+                                    <div style="background-color: rgba(30, 30, 30, 0.95); 
+                                                color: white; 
+                                                padding: 6px 10px; 
+                                                border-radius: 8px; 
+                                                box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+                                                font-size: 11px; 
+                                                font-family: system-ui, -apple-system, sans-serif;
+                                                display: inline-block;
+                                                min-width: max-content;
+                                                white-space: nowrap;
+                                                border: 1px solid #444;
+                                                line-height: 1.4;">
+                                        
+                                        <div style="color: #bbb; font-size: 10px;">
+                                            @Loc[AppResourcesKeys.UI.Hours]: <strong>@hour</strong>
+                                        </div>
+                                        <div>
+                                            @EnumExtensions.GetDisplayName(groupChart.Value.Active): 
+                                            <span style="font-weight: bold; color: @ctx.Color;">@value @GetUnit(groupChart.Value.Active)</span>
+                                        </div>
+                                    </div>
+                                </foreignObject>
+                            </TooltipTemplate>  
+                        </MudChart>
+                    </div>
+                </ChildContent>
+            </MudExpansionPanel>
+        }
+    }
+</MudExpansionPanels>
+@code {
+    [Parameter] public ForecastResponse Forecast { get; set; } = default!;
+    [Parameter] public GeocodingLocation Location { get; set; } = default!;
+    [Parameter] public CurrentWeatherResponse Weather { get; set; } = default!;
+    [Parameter] public MeasureType TypeParam { get; set; } = default!;
+    private Dictionary<DateTime, ForecastCharstGroup> GroupChart = new();
+
+    private WeatherDescription GetWeatherDescriptionFromGroup(IGrouping<DateTime, ForecastItem> group)
+        => group.Select(x => x.Weather.First()).GroupBy(x => x.Icon)
+                    .OrderByDescending(x => x.Count()).First().First();
+
+    private double GetRainFromGroup(IGrouping<DateTime, ForecastItem> group)
+        => group.Sum(x => x.Rain.Hour_3) / group.Count();
+
+    private double GetWindFromGroup(IGrouping<DateTime, ForecastItem> group)
+        => group.Sum(x => x.Wind.Speed) / group.Count();
+
+    private int GetCloudFromGroup(IGrouping<DateTime, ForecastItem> group)
+        => group.Sum(x => x.Clouds.All) / group.Count();
+
+    private double GetTempFromGroup(IGrouping<DateTime, ForecastItem> group, bool max)
+        => max ? group.Max(x => x.Main.TempMax) : group.Min(x => x.Main.TempMin);
+
+    public string[] GetLabels(IGrouping<DateTime, ForecastItem> group)
+     => group.Select(x => AppFunctions.GetDateTime(x.Dt, Weather.Timezone).ToString("HH")).ToArray();
+
+    protected override void OnParametersSet()
+    {
+        GroupChart.Clear();
+        if (Forecast?.List?.Any() == true && Weather is not null)
+        {
+            var groups = Forecast.List.GroupBy(x => AppFunctions.GetDateTime(x.Dt, Weather.Timezone).Date);
+            foreach (var group in groups)
+            {
+                if (group.Count() < 8)
+                    continue;
+
+                var tempCSerie = new ChartSeries<double>() { Data = group.Select(x => (double)AppFunctions.GetCurrentTemp(x.Main.Temp, MeasureType.C)).ToArray() };
+                var tempFSerie = new ChartSeries<double>() {Data = group.Select(x => (double)AppFunctions.GetCurrentTemp(x.Main.Temp, MeasureType.F)).ToArray() };
+
+                var rainCSerie = new ChartSeries<double>() { Data = group.Select(x => (double)AppFunctions.GetRainValue(x.Rain.Hour_3, MeasureType.C)).ToArray() };
+                var rainFSerie = new ChartSeries<double>() { Data = group.Select(x => (double)AppFunctions.GetRainValue(x.Rain.Hour_3, MeasureType.F)).ToArray() };
+
+                var humiditySerie = new ChartSeries<double>() { Data = group.Select(x => (double)x.Main.Humidity).ToArray() };
+
+                var windCSerie = new ChartSeries<double>() { Data = group.Select(x => (double)AppFunctions.GetWindValue(x.Wind.Speed, MeasureType.C)).ToArray() };
+                var windFSerie = new ChartSeries<double>() { Data = group.Select(x => (double)AppFunctions.GetWindValue(x.Wind.Speed, MeasureType.F)).ToArray() };
+
+                GroupChart.Add(group.Key, new ForecastCharstGroup()
+                {
+                    Group = group,
+                    Options = GetOptions(ForecastChartType.Temperature),
+                    TemperatureSeries = new List<ChartSeries<double>>() { tempCSerie, tempFSerie },
+                    RainSeries = new List<ChartSeries<double>>() { rainCSerie, rainFSerie },
+                    HumiditySeries = new List<ChartSeries<double>>() { humiditySerie },
+                    WindSeries = new List<ChartSeries<double>>() { windCSerie, windFSerie },
+                    Labels = group.Select(x => AppFunctions.GetDateTime(x.Dt, Weather.Timezone).ToString("HH") + "h").ToArray()
+                });
+            }            
+        }
+    }
+
+    private List<ChartSeries<double>> GetActiveSeries(ForecastCharstGroup groupData, ForecastChartType typeChart)
+    {
+        int skip = TypeParam == MeasureType.C ? 0 : 1;
+        return typeChart switch
+        {
+            ForecastChartType.Temperature => groupData.TemperatureSeries.Skip(skip).Take(1).ToList(),
+            ForecastChartType.Rain => groupData.RainSeries.Skip(skip).Take(1).ToList(),
+            ForecastChartType.Wind => groupData.WindSeries.Skip(skip).Take(1).ToList(),
+            ForecastChartType.Humidity => groupData.HumiditySeries,
+            _ => groupData.TemperatureSeries.Skip(skip).Take(1).ToList(),
+        };
+    }
+
+    private void ChangeIndividualChartMetric(ForecastCharstGroup groupData, ForecastChartType newType)
+    {
+        groupData.Active = newType;
+        groupData.Options = GetOptions(newType);
+        StateHasChanged();
+    }
+
+    private LineChartOptions GetOptions(ForecastChartType newType)
+    {
+        string newYTitle = EnumExtensions.GetDisplayName(newType);
+        int ticks = 10;
+        string unit = "";
+        string hexColor = "#5A4BE2";
+        switch (newType)
+        {
+            case ForecastChartType.Temperature:
+                ticks = TypeParam == MeasureType.C ? 5 : 10;
+                unit = TypeParam == MeasureType.C ? "°C" : "°F";
+                break;
+            case ForecastChartType.Rain:
+                ticks = 1;
+                unit = TypeParam == MeasureType.C ? " mm" : " in";
+                break;
+            case ForecastChartType.Wind:
+                ticks = 5;
+                unit = TypeParam == MeasureType.C ? " km/h" : " mph";
+                break;
+            case ForecastChartType.Humidity:
+                ticks = 20;
+                unit = "%";
+                break;
+        }
+        string dataValueCombo = $"{{1}} {unit.Trim()}";
+        return new LineChartOptions()
+        {
+            ShowLegend = false,
+            XAxisTitle = Loc[AppResourcesKeys.UI.Hours],
+            YAxisTitle = $"{newYTitle} ({unit.Trim()})",
+            LineDisplayType = LineDisplayType.Area,
+            YAxisTicks = ticks,
+            ChartPalette = new string[] { hexColor },
+            YAxisFormat = "N0",
+        };
+    }
+
+    private string GetUnit(ForecastChartType type)
+    {
+        return type switch
+        {
+            ForecastChartType.Rain => TypeParam == MeasureType.C ? " mm" : " in",
+            ForecastChartType.Wind => TypeParam == MeasureType.C ? " km/h" : " mph",
+            ForecastChartType.Humidity => "%",
+            _ => TypeParam == MeasureType.C ? " °C" : " °F"
+        };
+    }
+
+    private string GetIcon(ForecastChartType type)
+    {
+        return type switch
+        {
+            ForecastChartType.Humidity => AppConstValues.CustomIconsSVG.Humidity,
+            ForecastChartType.Rain => AppConstValues.CustomIconsSVG.Rain,
+            ForecastChartType.Wind => AppConstValues.CustomIconsSVG.Wind,
+            ForecastChartType.Temperature => AppConstValues.CustomIconsSVG.Thermometer,
+            _ => AppConstValues.CustomIconsSVG.Thermometer
+        };
+    }
+}

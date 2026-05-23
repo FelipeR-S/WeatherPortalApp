@@ -1,0 +1,71 @@
+﻿@page "/Error"
+@page "/Error/{StatusCode:int}"
+@layout WeatherPortalApp.Components.Layout.MainLayout
+@using Microsoft.Extensions.Localization
+@using MudBlazor
+@using WeatherPortalApp.Components.CustomComponents
+@using WeatherPortalApp.Services
+@using static WeatherPortalApp.Global.AppResourcesKeys
+@inject NavigationManager Navigation
+@inject LocalStorageService LocalStorage
+@inject IStringLocalizer<Resources.SharedResources> Loc
+
+<PageTitle>@Loc[_title]</PageTitle>
+<MudGrid Justify="Justify.FlexEnd" Spacing="2">
+    <MudItem>
+        <CultureSelector OnCultureChanged="HandleCultureUpdated" />
+    </MudItem>
+    <MudItem>
+        <ThemeSelector/>
+    </MudItem>
+</MudGrid>
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="d-flex align-center justify-center" Style="min-height: 75vh;">
+    <MudPaper Elevation="3" Class="pa-8 rounded-xl text-center" Style="max-width: 500px; width: 100%;">
+        <MudIcon Icon="@_errorIcon" Color="@_errorColor" Size="Size.Large" Class="mb-4" Style="font-size: 5rem;" />
+        <MudText Typo="Typo.h3" Color = "@_errorColor" FontStyle="FontStyle.Normal" Class="font-weight-bold mb-2" >
+            @StatusCode
+        </MudText>
+        <MudText Typo="Typo.h5" Class="mb-4">
+            @Loc[_messageTitle]
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-6">
+            @Loc[_messageDescription]
+        </MudText>
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   Size="Size.Large"
+                   Class="rounded-pill px-6"
+                   OnClick="GoToHome">
+            @Loc[UI.ReturnBtn]
+        </MudButton>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    [Parameter]
+    public int? StatusCode { get; set; }
+    private string _title = "Erro";
+    private string _messageTitle = "";
+    private string _messageDescription = "";
+    private string _errorIcon = Icons.Material.Filled.ReportProblem;
+    private Color _errorColor = Color.Error;
+
+    protected override void OnParametersSet()
+    {
+        StatusCode ??= 500;
+        ConfigureLayoutByStatus();
+    }
+
+    private void ConfigureLayoutByStatus()
+    {
+        _title = StatusCode == 404 ? UI.ErrorNotFoundTitle : UI.ErrorServerTitle;
+        _messageTitle = StatusCode == 404 ? UI.ErrorNotFoundTitleMessage : UI.ErrorServerTitleMessage;
+        _messageDescription = StatusCode == 404 ? UI.ErrorNotFoundDescription : UI.ErrorServerDescription;
+        _errorIcon = StatusCode == 404 ? Icons.Material.Filled.SearchOff : Icons.Material.Filled.Dns;
+        _errorColor = StatusCode == 404 ? Color.Warning : Color.Error;
+    }
+
+    private void GoToHome() => Navigation.NavigateTo("/");
+    public void HandleCultureUpdated() => StateHasChanged();
+}

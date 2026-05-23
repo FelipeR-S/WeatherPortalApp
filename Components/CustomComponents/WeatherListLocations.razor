@@ -1,0 +1,77 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@using MudBlazor
+@using MudBlazor.Services
+@using WeatherPortalApp.Global
+@using WeatherPortalApp.Models.Weather
+@using WeatherPortalApp.Services
+@using static WeatherPortalApp.Global.AppConstValues
+@inject IStringLocalizer<Resources.SharedResources> Loc
+@inject LocalStorageService LocalStorage
+@inject IJSRuntime JS
+@inject ISnackbar Snackbar
+@inject WeatherService Service
+@if (List?.Any() == true)
+{
+    <MudExpansionPanel Class="p-2 rounded-xl mt-4 custom-outlined">
+        <TitleContent>
+            <MudText Typo="Typo.body1" Color="Color.Default">
+                <MudIcon Icon="@Icon" Size="Size.Small" Color="Color.Default" Style="margin-right: 5px" />
+                @Loc[Key]
+            </MudText>
+        </TitleContent>
+        <ChildContent>
+            <MudList T="GeocodingLocation">
+                @foreach (var item in List)
+                {
+                    <MudListItem T="GeocodingLocation"
+                                 OnClick="@(() => SelectFromListItem(item))"
+                                 Class="rounded-xl">
+                        <div class="d-flex align-center justify-space-between w-100">
+                            <MudText Typo="Typo.body1">
+                                <b>@item.DisplayName</b>
+                            </MudText>
+                            <MudText Typo="Typo.body2" Class="ml-4">
+                                @Loc[item.Country]
+                            </MudText>
+                        </div>
+                    </MudListItem>
+                }
+            </MudList>
+        </ChildContent>
+    </MudExpansionPanel>
+}
+
+@code {
+    [Parameter] public List<GeocodingLocation> LastVisited { get; set; } = default!;
+    [Parameter] public List<GeocodingLocation>? List { get; set; }
+    [Parameter] public string Icon { get; set; } = default!;
+    [Parameter] public string Key { get; set; } = default!;
+    [Parameter] public EventCallback<List<GeocodingLocation>> LastVisitedChanged { get; set; }
+    [Parameter] public EventCallback<GeocodingLocation> SearchModelEvent { get; set; }
+
+    private async Task SelectFromListItem(GeocodingLocation location)
+    {
+        try
+        {
+            await SearchModelEvent.InvokeAsync(location);
+            await LastVisitedChanged.InvokeAsync(LastVisited);
+            await JS.InvokeVoidAsync(JSKeys.UpdateMapLocation, location.Latitude, location.Longitude);
+        }
+        catch (Exception)
+        {
+            Snackbar.Add(Loc[AppResourcesKeys.UI.CityNotFound], Severity.Warning);
+        }
+    }
+
+    private async Task AddLastVisited(GeocodingLocation geocodingLocation)
+    {
+        geocodingLocation.LastUpdate = DateTime.Now;
+        if (LastVisited.Any(x => x.InternalId == geocodingLocation.InternalId))
+            LastVisited = LastVisited.Where(x => x.InternalId != geocodingLocation.InternalId).ToList();
+
+        LastVisited.Add(geocodingLocation);
+        LastVisited = LastVisited.OrderByDescending(x => x.LastUpdate).Take(5).ToList();
+        await LocalStorage.SetItemAsync(LocalStorageKeys.LastVisited, LastVisited);
+    }
+}

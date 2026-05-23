@@ -1,0 +1,32 @@
+# Visual Studio
+.vs/
+
+# Build
+bin/
+obj/
+
+# Rider / JetBrains
+.idea/
+
+# User files
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Cache
+Cache/
+
+# Local development settings
+appsettings.Development.json
+
+# Publish
+publish/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,96 @@
+﻿@page "/"
+@using MudBlazor
+@using WeatherPortalApp.Components.CustomComponents
+@using WeatherPortalApp.Global
+@using WeatherPortalApp.Models.Weather
+
+<PageTitle>@Loc[AppResourcesKeys.UI.Weather]</PageTitle>
+<MudGrid Justify="Justify.SpaceBetween" Class="mb-4">
+    <MudButton data-hide-element="@((!IsForecast).ToString().ToLower())"
+               Variant="Variant.Text"
+               Size="Size.Small"
+               StartIcon="@Icons.Material.Filled.ArrowBack"
+               Style="height: min-content!important;margin-block: auto;"
+               OnClick="() => IsForecast = false">
+        <MudText>@Loc[AppResourcesKeys.UI.ReturnBtn]</MudText>
+    </MudButton>
+    <MudItem xs="4" data-hide-element="@((IsForecast).ToString().ToLower())">
+        @if (Model is not null)
+        {
+            <MudText Typo="Typo.h4" Style="font-weight:900;">
+                @Model.Weather.First().GetWeatherEmoji()
+                @Loc[Model.Weather.First().Icon]
+            </MudText>
+        }
+        else
+        {
+            <MudSkeleton SkeletonType="SkeletonType.Text" Animation="Animation.Wave" Height="40px" />
+        }
+    </MudItem>
+    <MudItem xs="6">
+        <WeatherActions @bind-TypeParam="TypeParam" ModelLoad="ModelForecast is not null" IsForecastChanged="() => IsForecast = true" OnCultureChanged="HandleCultureUpdated" IsForecast="IsForecast" />
+    </MudItem>
+</MudGrid>
+<div data-hide-element="@((!IsForecast).ToString().ToLower())">
+    <ForecastComponent Forecast="ModelForecast" Location="Location" Weather="Model" TypeParam="TypeParam"/>
+</div> 
+<MudGrid Class="mb-3 flex-column-reverse flex-sm-row" data-hide-element="@((IsForecast).ToString().ToLower())">
+    <MudItem xs="12" sm="7">
+        <MudAutocomplete T="GeocodingLocation"
+                         Label="@Loc[AppResourcesKeys.UI.SearchCity]"
+                         Value="Location"
+                         ValueChanged="SearchWeather"
+                         SearchFunc="@SearchCities"
+                         ToStringFunc="@(loc => loc?.DisplayName)"
+                         Dense="true"
+                         DebounceInterval="500"
+                         ShowProgressIndicator="true"
+                         AdornmentIcon="@Icons.Material.Filled.Search">
+            <ItemTemplate Context="city">
+                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+                    <MudIcon Icon="@Icons.Material.Filled.PinDrop" Size="Size.Small" Color="Color.Primary" />
+                    <MudStack Spacing="0">
+                        <MudText Typo="Typo.body1">@city.DisplayName</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Tertiary">
+                            @city.State, @Loc[@city.Country]
+                        </MudText>
+                    </MudStack>
+                </MudStack>
+            </ItemTemplate>
+            <NoItemsTemplate>
+                <MudText Align="Align.Center" Class="px-4 py-2">
+                    @Loc[AppResourcesKeys.UI.CityNotFound]
+                </MudText>
+            </NoItemsTemplate>
+        </MudAutocomplete>
+        @if (Model is not null && Location is not null)
+        {
+            <MudGrid Class="my-4" @key="@Location.InternalId">
+                <MudItem xs="12">
+                    <WeatherLocationHeader @bind-Favorite="Favorite" Location="Location" Model="Model" />
+                </MudItem>
+                <MudItem xs="12">
+                    <WeatherCardComponent Location="Location" Model="Model" TypeParam="TypeParam" />
+                </MudItem>
+            </MudGrid>
+        }
+        else
+        {
+            <MudSkeleton SkeletonType="SkeletonType.Rectangle" Animation="Animation.Wave" Height="400px" Class="mt-4" />
+        }
+    </MudItem>
+    <MudItem xs="12" sm="5" Class="mt-sm-2">
+        <MapComponent @ref="_objRef" OnLocationSelected="HandleMapSelection" />
+        <MudText Typo="Typo.caption" Align="Align.Center">@Loc[AppResourcesKeys.UI.MapClickHint]</MudText>
+        <WeatherListLocations Icon="@Icons.Material.Outlined.AccessTime"
+                              Key="@AppResourcesKeys.UI.LastVisited"
+                              List="LastVisited"
+                              SearchModelEvent="SearchWeather"
+                              @bind-LastVisited="LastVisited" />
+        <WeatherListLocations Icon="@Icons.Material.Outlined.Favorite"
+                              Key="@AppResourcesKeys.UI.Favorited"
+                              List="Favorite"
+                              SearchModelEvent="SearchWeather"
+                              @bind-LastVisited="LastVisited" />
+    </MudItem>
+</MudGrid>

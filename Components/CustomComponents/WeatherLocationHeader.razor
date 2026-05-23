@@ -1,0 +1,75 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@using MudBlazor
+@using WeatherPortalApp.Global
+@using WeatherPortalApp.Models.Weather
+@using WeatherPortalApp.Services
+@using static WeatherPortalApp.Global.AppConstValues
+@inject IStringLocalizer<Resources.SharedResources> Loc
+@inject LocalStorageService LocalStorage
+
+<MudGrid Justify="Justify.SpaceBetween" Class="mb-4">
+    <MudItem xs="6">
+        <MudText>
+            <MudIcon Icon="@Icons.Material.Outlined.PinDrop" Size="Size.Small" Color="Color.Default" />
+            @Loc[Location.Country]
+        </MudText>
+        <MudText Typo="Typo.h4" Style="font-weight:900;">
+            @Location.Name
+        </MudText>
+        <MudText>
+            <MudIcon Icon="@Icons.Material.Outlined.AccessTime" Size="Size.Small" Color="Color.Default" Style="margin-right: 5px" />
+            @{
+                var comp = CultureInfo.CurrentCulture.IetfLanguageTag == "pt-BR" ? "de" : "of";
+                var time = AppFunctions.GetDateTime(Model.Dt, Model.Timezone).ToString("ddd, dd '" + comp + "' MMM '" + comp + "' yyyy HH:mm", CultureInfo.CurrentCulture);
+            }
+            @time
+        </MudText>
+    </MudItem>
+    <MudItem xs="6" Class="d-flex justify-end align-center">
+        @{
+            var favorited = Favorite?.Any(x => x.InternalId == Location?.InternalId) == true;
+        }
+        <MudButton Variant="@(favorited ? Variant.Filled : Variant.Outlined)"
+                   StartIcon="@Icons.Material.Filled.Favorite"
+                   IconColor="@(favorited ? Color.Surface : Color.Primary)"
+                   Color="@(favorited ? Color.Primary : Color.Default)"
+                   OnClick="@(favorited ? RemoveFavorite : AddFavorite)"
+                   Class="rounded-xl"
+                   Size="Size.Medium">
+            <MudText Color="Color.Default" HtmlTag="strong">
+                @(favorited ? Loc[AppResourcesKeys.UI.Favorited] : Loc[AppResourcesKeys.UI.AddToFavorites])
+            </MudText>
+        </MudButton>
+    </MudItem>
+</MudGrid>
+@code {
+    [Parameter] public GeocodingLocation Location { get; set; } = default!;
+    [Parameter] public List<GeocodingLocation> Favorite { get; set; } = default!;
+    [Parameter] public CurrentWeatherResponse Model { get; set; } = default!;
+    [Parameter] public EventCallback<List<GeocodingLocation>> FavoriteChanged { get; set; }
+
+    public async Task AddFavorite()
+    {
+        if (Location is null || Favorite.Any(x => x.InternalId == Location.InternalId))
+            return;
+
+        Location.LastUpdate = DateTime.Now;
+        Favorite.Add(Location);
+        Favorite = Favorite.OrderByDescending(x => x.LastUpdate).Take(10).ToList();
+        await LocalStorage.SetItemAsync(LocalStorageKeys.FavoriteLocations, Favorite);
+        await FavoriteChanged.InvokeAsync(Favorite);
+        StateHasChanged();
+    }
+
+    public async Task RemoveFavorite()
+    {
+        if (Location is null || !Favorite.Any(x => x.InternalId == Location.InternalId))
+            return;
+
+        Favorite = Favorite.Where(x => x.InternalId != Location.InternalId).OrderByDescending(x => x.LastUpdate).Take(10).ToList();
+        await LocalStorage.SetItemAsync(LocalStorageKeys.FavoriteLocations, Favorite);
+        await FavoriteChanged.InvokeAsync(Favorite);
+        StateHasChanged();
+    }
+}

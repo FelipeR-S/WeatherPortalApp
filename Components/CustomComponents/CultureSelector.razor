@@ -1,0 +1,52 @@
+﻿@using MudBlazor
+@using System.Globalization
+@using WeatherPortalApp.Services
+@using static WeatherPortalApp.Global.AppConstValues
+@inject LocalStorageService LocalStorage
+
+<MudMenu Dense="true" PopoverClass="rounded-xl">
+    <ActivatorContent>
+        <MudButton Variant="Variant.Filled" OnClick="@context.ToggleAsync" Size="Size.Medium" Class="rounded-xl" EndIcon="@Icons.Material.Filled.ArrowDropDown">
+            <img src="@Culture[CultureInfo.CurrentCulture.Name].Value" height="24" width="26" />
+        </MudButton>
+    </ActivatorContent>
+    <ChildContent>
+        <MudMenuItem OnClick="@(() => ChangeCultureAction(new CultureInfo("pt-BR")))">
+            <img src="@Culture["pt-BR"].Value" height="24" width="26" /> @Culture["pt-BR"].Key
+        </MudMenuItem>
+        <MudMenuItem OnClick="@(() => ChangeCultureAction(new CultureInfo("en-US")))">
+            <img src="@Culture["en-US"].Value" height="24" width="26" /> @Culture["en-US"].Key
+        </MudMenuItem>
+    </ChildContent>
+</MudMenu>
+
+@code {
+    [Parameter, EditorRequired] public EventCallback OnCultureChanged { get; set; }
+    Dictionary<string, KeyValuePair<string, string>> Culture => new()
+        {
+            { "en-US", new KeyValuePair<string, string>("English (US)", "https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg") },
+            { "pt-BR", new KeyValuePair<string, string>("Português (BR)", "https://upload.wikimedia.org/wikipedia/commons/0/05/Flag_of_Brazil.svg") }
+        };
+
+    private async Task ChangeCultureAction(CultureInfo newCulture)
+    {
+        ChangeCulture(newCulture);
+        await LocalStorage.SetItemAsync(LocalStorageKeys.Language, newCulture.Name);
+
+        if (OnCultureChanged.HasDelegate)
+            await OnCultureChanged.InvokeAsync();
+
+        StateHasChanged();
+    }
+
+    private void ChangeCulture(CultureInfo newCulture)
+    {
+        if (CultureInfo.CurrentCulture.Name != newCulture.Name)
+        {
+            CultureInfo.DefaultThreadCurrentCulture = newCulture;
+            CultureInfo.DefaultThreadCurrentUICulture = newCulture;
+            CultureInfo.CurrentCulture = newCulture;
+            CultureInfo.CurrentUICulture = newCulture;
+        }
+    }
+}

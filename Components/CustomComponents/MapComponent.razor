@@ -1,0 +1,28 @@
+﻿@using MudBlazor
+@using WeatherPortalApp.Global
+@using WeatherPortalApp.Models.Weather;
+@inject IJSRuntime JSRuntime
+@implements IDisposable
+<div id="geomap" style="height: 320px; width: 100%; border: 1px solid #ccc; border-radius: 16px;"></div>
+
+@code {
+    private DotNetObjectReference<MapComponent>? _objRef;
+    [Parameter]
+    public EventCallback<Coordinates> OnLocationSelected { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _objRef = DotNetObjectReference.Create(this);
+            await JSRuntime.InvokeVoidAsync(AppConstValues.JSKeys.InitMap, _objRef);
+        }
+    }
+
+    [JSInvokable]
+    public async Task HandleMapClick(double lat, double lon)
+    {
+        await OnLocationSelected.InvokeAsync(new Coordinates { Latitude = lat, Longitude = lon });
+    }
+    public void Dispose() => _objRef?.Dispose();
+}

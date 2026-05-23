@@ -1,0 +1,36 @@
+﻿@using MudBlazor
+@using WeatherPortalApp.Services
+@using static WeatherPortalApp.Global.AppConstValues
+@inject LocalStorageService LocalStorage
+
+<MudThemeProvider @bind-IsDarkMode="@_isDarkMode" Theme="_theme" />
+
+<MudIconButton Icon="@(_isDarkMode ? Icons.Material.Outlined.LightMode : Icons.Material.Outlined.DarkMode)"
+               Variant="Variant.Filled"
+               Color="Color.Default"
+               Size="Size.Medium"
+               OnClick="ChangeThemeMode"
+               Class="rounded-circle"
+               DropShadow="true" />
+@code {
+    private MudTheme _theme = new()
+    {
+        PaletteLight = new PaletteLight()
+        {
+            Background = "#f5f5f5",
+            Surface = "#ffffff"
+        }
+    };
+    private bool _isDarkMode;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _isDarkMode = await LocalStorage.GetItemAsync<bool>(LocalStorageKeys.ThemeProvider);
+    }
+
+    private async Task ChangeThemeMode()
+    {
+        _isDarkMode = !_isDarkMode;
+        await LocalStorage.SetItemAsync(LocalStorageKeys.ThemeProvider, _isDarkMode);
+    }
+}

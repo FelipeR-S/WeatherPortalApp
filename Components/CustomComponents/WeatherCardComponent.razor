@@ -1,0 +1,176 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@using MudBlazor
+@using WeatherPortalApp.Global
+@using WeatherPortalApp.Models.Weather
+@inject IStringLocalizer<Resources.SharedResources> Loc
+
+<MudGrid>
+    <MudItem xs="12">
+        <MudPaper Class="p-5 rounded-xl" Elevation="3" Style="@("background-image: linear-gradient(0.33turn, " + Model.Weather.First().GetWeatherGradient() + ")")">
+            <MudGrid Justify="Justify.SpaceBetween">
+                <MudItem>
+                    <MudText Typo="Typo.h2" Style="font-weight:900;" Align="Align.Center">
+                        @Model.Weather.First().GetWeatherEmoji()
+                    </MudText>
+                    <MudText Typo="Typo.h6" Style="font-weight:900; color: white;" Align="Align.Center">
+                        @Loc[Model.Weather.First().Icon]
+                    </MudText>
+                </MudItem>
+                <MudItem>
+                    <MudText Typo="Typo.h2" Style="font-weight:900; color: white;" Align="Align.Right">
+                        @AppFunctions.GetCurrentTemp(Model.Main.Temp, TypeParam)°
+                    </MudText>
+                    <MudText Typo="Typo.body1" Align="Align.Right" Style="color: white;">
+                        @Loc[AppResourcesKeys.UI.FeelsLike] @AppFunctions.GetCurrentTemp(Model.Main.FeelsLike, TypeParam)°
+                    </MudText>
+                    <MudText Typo="Typo.body1" Align="Align.Right" Style="color: white;">
+                        @Loc[AppResourcesKeys.UI.MinTemp]: @AppFunctions.GetCurrentTemp(Model.Main.TempMin, TypeParam)° - @Loc[AppResourcesKeys.UI.MaxTemp]: @AppFunctions.GetCurrentTemp(Model.Main.TempMax, TypeParam)°
+                    </MudText>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" lg="4">
+        <MudPaper Class="p-4 rounded-xl" Elevation="0" Outlined="true">
+            <MudGrid>
+                <MudItem xs="4">
+                    <div class="d-flex align-center justify-center rounded-circle" style="width: 48px; height: 48px; min-width: 48px;background-color:#FFF1E6; color:#EF7E43;">
+                        @((MarkupString)AppConstValues.CustomIconsSVG.Thermometer)
+                    </div>
+                </MudItem>
+                <MudItem xs="8">
+                    <MudText Typo="Typo.caption">@Loc[AppResourcesKeys.UI.FeelsLike]</MudText>
+                    <MudText Style="font-weight:bold;">@AppFunctions.GetCurrentTemp(Model.Main.FeelsLike, TypeParam)°</MudText>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" lg="4">
+        <MudPaper Class="p-4 rounded-xl" Elevation="0" Outlined="true">
+            <MudGrid>
+                <MudItem xs="4">
+                    <div class="d-flex align-center justify-center rounded-circle" style="width: 48px; height: 48px; min-width: 48px;background-color:#E0F2FE; color:#0369A1;">
+                        @((MarkupString)AppConstValues.CustomIconsSVG.Humidity)
+                    </div>
+                </MudItem>
+                <MudItem xs="8">
+                    <MudText Typo="Typo.caption">@Loc[AppResourcesKeys.UI.Humidity]</MudText>
+                    <MudText Style="font-weight:bold;">@(Model.Main.Humidity)%</MudText>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" lg="4">
+        <MudPaper Class="p-4 rounded-xl" Elevation="0" Outlined="true">
+            <MudGrid>
+                <MudItem xs="4">
+                    <div class="d-flex align-center justify-center rounded-circle" style="width: 48px; height: 48px; min-width: 48px;background-color:#CCFBF1; color:#27867E;">
+                        @((MarkupString)AppConstValues.CustomIconsSVG.Wind)
+                    </div>
+                </MudItem>
+                <MudItem xs="8">
+                    <MudText Typo="Typo.caption">@Loc[AppResourcesKeys.UI.Wind]</MudText>
+                    <MudText Style="font-weight:bold;">@AppFunctions.GetWind(Model.Wind.Speed, TypeParam)</MudText>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" lg="4">
+        <MudPaper Class="p-4 rounded-xl" Elevation="0" Outlined="true">
+            <MudGrid>
+                <MudItem xs="4">
+                    <div class="d-flex align-center justify-center rounded-circle" style="width: 48px; height: 48px; min-width: 48px;background-color:#E0E7FF; color:#6A64D7;">
+                        @((MarkupString)AppConstValues.CustomIconsSVG.Pressure)
+                    </div>
+                </MudItem>
+                <MudItem xs="8">
+                    <MudText Typo="Typo.caption">@Loc[AppResourcesKeys.UI.Pressure]</MudText>
+                    <MudText Style="font-weight:bold;">@AppFunctions.GetPressure(Model.Main.Pressure, TypeParam)</MudText>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" lg="4">
+        <MudPaper Class="p-4 rounded-xl" Elevation="0" Outlined="true">
+            <MudGrid>
+                <MudItem xs="4">
+                    <div class="d-flex align-center justify-center rounded-circle" style="width: 48px; height: 48px; min-width: 48px;background-color:#E2E8F0; color:#334155;">
+                        @((MarkupString)AppConstValues.CustomIconsSVG.Cloud)
+                    </div>
+                </MudItem>
+                <MudItem xs="8">
+                    <MudText Typo="Typo.caption">@Loc[AppResourcesKeys.UI.CloudCover]</MudText>
+                    <MudText Style="font-weight:bold;">@(Model.Clouds.All)%</MudText>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" lg="4">
+        <MudPaper Class="p-4 rounded-xl" Elevation="0" Outlined="true">
+            <MudGrid>
+                <MudItem xs="4">
+                    <div class="d-flex align-center justify-center rounded-circle" style="width: 48px; height: 48px; min-width: 48px;background-color:#E0F2FE; color:#0369A1;">
+                        @((MarkupString)AppConstValues.CustomIconsSVG.Rain)
+                    </div>
+                </MudItem>
+                <MudItem xs="8">
+                    <MudText Typo="Typo.caption">@Loc[AppResourcesKeys.UI.Precipitation]</MudText>
+                    <MudText Style="font-weight:bold;">@(AppFunctions.GetRain(Model.Rain.Hour_1, TypeParam))</MudText>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" lg="4">
+        <MudPaper Class="p-4 rounded-xl" Elevation="0" Outlined="true">
+            <MudGrid>
+                <MudItem xs="4">
+                    <div class="d-flex align-center justify-center rounded-circle" style="width: 48px; height: 48px; min-width: 48px;background-color:#FEF9C3; color:#E2CC8B;">
+                        @((MarkupString)AppConstValues.CustomIconsSVG.Visibility)
+                    </div>
+                </MudItem>
+                <MudItem xs="8">
+                    <MudText Typo="Typo.caption">@Loc[AppResourcesKeys.UI.Visibility]</MudText>
+                    <MudText Style="font-weight:bold;">@AppFunctions.GetVisibility(Model.Visibility, TypeParam)</MudText>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" lg="4">
+        <MudPaper Class="p-4 rounded-xl" Elevation="0" Outlined="true">
+            <MudGrid>
+                <MudItem xs="4">
+                    <div class="d-flex align-center justify-center rounded-circle" style="width: 48px; height: 48px; min-width: 48px;background-color:#FCE7F3; color:#C32768;">
+                        @((MarkupString)AppConstValues.CustomIconsSVG.Sunrise)
+                    </div>
+                </MudItem>
+                <MudItem xs="8">
+                    <MudText Typo="Typo.caption">@Loc[AppResourcesKeys.UI.Sunrise]</MudText>
+                    <MudText Style="font-weight:bold;">@AppFunctions.GetDateTime(Model.Sys.Sunrise, Model.Timezone).ToString("HH:mm")</MudText>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" lg="4">
+        <MudPaper Class="p-4 rounded-xl" Elevation="0" Outlined="true">
+            <MudGrid>
+                <MudItem xs="4">
+                    <div class="d-flex align-center justify-center rounded-circle" style="width: 48px; height: 48px; min-width: 48px;background-color:#EDE9FE; color:#6D28D9;">
+                        @((MarkupString)AppConstValues.CustomIconsSVG.Sunset)
+                    </div>
+                </MudItem>
+                <MudItem xs="8">
+                    <MudText Typo="Typo.caption">@Loc[AppResourcesKeys.UI.Sunset]</MudText>
+                    <MudText Style="font-weight:bold;">@AppFunctions.GetDateTime(Model.Sys.Sunset, Model.Timezone).ToString("HH:mm")</MudText>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+
+@code
+{
+    [Parameter] public GeocodingLocation Location { get; set; } = default!;
+    [Parameter] public CurrentWeatherResponse Model { get; set; } = default!;
+    [Parameter] public MeasureType TypeParam { get; set; } = default!;
+}
